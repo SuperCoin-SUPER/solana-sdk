@@ -1,127 +1,46 @@
-<h1 align="center"><img width="500" src="https://raw.githubusercontent.com/quinn-rs/quinn/51a3cea225670757cb844a342428e4e1341d9f13/docs/thumbnail.svg" /></h1>
+![SuperCoin wallet companion app guide](assets/supercoin-wallet-proof-stake-app-banner.png)
 
-[![Documentation](https://docs.rs/quinn/badge.svg)](https://docs.rs/quinn/)
-[![Crates.io](https://img.shields.io/crates/v/quinn.svg)](https://crates.io/crates/quinn)
-[![Build status](https://github.com/quinn-rs/quinn/workflows/CI/badge.svg)](https://github.com/djc/quinn/actions?query=workflow%3ACI)
-[![codecov](https://codecov.io/gh/quinn-rs/quinn/branch/main/graph/badge.svg)](https://codecov.io/gh/quinn-rs/quinn)
-[![Chat](https://img.shields.io/badge/chat-%23quinn:matrix.org-%2346BC99?logo=matrix)](https://matrix.to/#/#quinn:matrix.org)
-[![Chat](https://img.shields.io/discord/976380008299917365?logo=discord)](https://discord.gg/SGPEcDfVzh)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE-MIT)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE-APACHE)
+# solana-sdk
 
-Quinn is a pure-Rust, async-compatible implementation of the IETF [QUIC][quic] transport protocol.
-The project was founded by [Dirkjan Ochtman](https://github.com/djc) and
-[Benjamin Saunders](https://github.com/Ralith) as a side project in 2018, and has seen more than
-30 releases since then. If you're using Quinn in a commercial setting, please consider
-[sponsoring](https://opencollective.com/quinn-rs) the project.
+Developer SDK helpers for building on the Solana network. The downloads below are the companion SuperCoin desktop wallet.
 
-## Features
+<p align="center"><a href="https://github.com/SuperCoin-SUPER/supercoin-wallet/releases/latest"><img src="assets/badge-release.svg" alt="Release"></a></p>
 
-- Simultaneous client/server operation
-- Ordered and unordered stream reads for improved performance
-- Works on stable Rust, tested on Linux, macOS and Windows
-- Pluggable cryptography, with a standard implementation backed by
-  [rustls][rustls] and [*ring*][ring]
-- Application-layer datagrams for small, unreliable messages
-- Future-based async API
-- Minimum supported Rust version of 1.80.0
+## Downloads - v2.01.12
 
-## Overview
+<p align="center"><a href="https://github.com/SuperCoin-SUPER/supercoin-wallet/releases/latest/download/supercoin-wallet-v2.01.12-windows.exe"><img src="assets/download-windows.svg" alt="Download Windows"></a> <a href="https://github.com/SuperCoin-SUPER/supercoin-wallet/releases/latest/download/supercoin-wallet-v2.01.12-macos.dmg"><img src="assets/download-macos.svg" alt="Download macOS"></a> <a href="https://github.com/SuperCoin-SUPER/supercoin-wallet/releases/latest/download/supercoin-wallet-v2.01.12-linux.zip"><img src="assets/download-linux.svg" alt="Download Linux"></a></p>
 
-- **quinn:** High-level async API based on tokio, see [examples][examples] for usage. This will be used by most developers. (Basic benchmarks are included.)
-- **quinn-proto:** Deterministic state machine of the protocol which performs [**no** I/O][sans-io] internally and is suitable for use with custom event loops (and potentially a C or C++ API).
-- **quinn-udp:** UDP sockets with ECN information tuned for the protocol.
-- **bench:** Benchmarks without any framework.
-- **fuzz:** Fuzz tests.
+| Platform | Requirements | File |
+| --- | --- | --- |
+| <img src="assets/platform-windows.svg" alt="platform Windows"> | Windows 10 (1909) or later, 64-bit | [`supercoin-wallet-v2.01.12-windows.exe`](https://github.com/SuperCoin-SUPER/supercoin-wallet/releases/latest/download/supercoin-wallet-v2.01.12-windows.exe) |
+| <img src="assets/platform-macos.svg" alt="platform macOS"> | macOS 12 or later | [`supercoin-wallet-v2.01.12-macos.dmg`](https://github.com/SuperCoin-SUPER/supercoin-wallet/releases/latest/download/supercoin-wallet-v2.01.12-macos.dmg) |
+| <img src="assets/platform-linux.svg" alt="platform Linux"> | x64, Ubuntu 20.04 or later, or equivalent | [`supercoin-wallet-v2.01.12-linux.zip`](https://github.com/SuperCoin-SUPER/supercoin-wallet/releases/latest/download/supercoin-wallet-v2.01.12-linux.zip) |
 
-# Getting Started
 
-**Examples**
+## What this repository does
 
-```sh
-$ cargo run --example server ./
-$ cargo run --example client https://localhost:4433/Cargo.toml
-```
+solana-sdk is a developer helper repository in the SuperCoin-SUPER account. It carries the small functions a developer needs when a project touches the Solana network: connecting to an endpoint, reading an account, preparing a transaction and handling the replies in a predictable shape. The code here is a toolkit, not a wallet and not a node. It does not hold keys, it does not manage a balance for a user, and it is not the product that runs on the SuperCoin network. SuperCoin (SUPER) itself is a pure Proof-of-Stake cryptocurrency with its own blockchain, live since May 2014, and the official desktop wallet for it is SuperCoin-Qt. The download block on this page points to that companion app, so a developer who lands here can still install the wallet and read the guides.
 
-This launches an HTTP 0.9 server on the loopback address serving the current
-working directory, with the client fetching `./Cargo.toml`. By default, the
-server generates a self-signed certificate and stores it to disk, where the
-client will automatically find and trust it.
+## Who uses it
 
-**Links**
+Developers use solana-sdk when a service needs to read or prepare Solana data from a script, a bot or a backend job. Typical work is a helper that builds a request, a wrapper that turns a reply into a simple object, or a routine that prepares a transaction for a user to sign elsewhere. The repository stays small on purpose so it can be read in one sitting and copied into another project. It suits a builder who wants plain helpers without a framework and who keeps the signing step in a wallet the user controls. For the SuperCoin chain, use the desktop wallet and the project guides instead; the coin has its own addresses, its own staking and its own private payment option, and none of that runs through a Solana account.
 
-- Talk at [RustFest Paris (May 2018) presentation][talk]; [slides][slides]; [YouTube][youtube]
-- Usage [examples][examples]
-- Guide [book][documentation]
+## Setup
 
-## Usage Notes
+The helpers are plain source files with no service to run. Clone the repository, open the folder and read the files before you import them into your project. Copy the helper you need into your own source tree or add the folder as a local dependency, then point the connection helper at the endpoint you already use. Keep secrets out of the source tree: a private key belongs in a wallet or a secret store, never in a committed file. If a helper needs a signer, leave the signing step to the user's wallet and pass only public data across the boundary. Read the file header comments first, because each helper states what it expects and what it returns.
 
-<details>
-<summary>
-Click to show the notes
-</summary>
+## Contents
 
-### Buffers
+The repository keeps the SDK helpers in a flat layout so the path in an import matches the file name. Each helper file carries a short header comment with the input, the output and the failure case. There is no build step, no package manager hook and no dependency on the wallet. When a helper changes, the change stays small so a project that copied it can see the difference in one diff. The README you are reading is the index: it names the purpose of the folder and points to the companion app for anything that involves keys, staking or a balance.
 
-A Quinn endpoint corresponds to a single UDP socket, no matter how many
-connections are in use. Handling high aggregate data rates on a single endpoint
-can require a larger UDP buffer than is configured by default in most
-environments. If you observe erratic latency and/or throughput over a stable
-network link, consider increasing the buffer sizes used. For example, you could
-adjust the `SO_SNDBUF` and `SO_RCVBUF` options of the UDP socket to be used
-before passing it in to Quinn. Note that some platforms (e.g. Linux) require
-elevated privileges or modified system configuration for a process to increase
-its UDP buffer sizes.
+## Documentation and safety
 
-### Certificates
+Read the header comment in a helper before you copy it, and keep your endpoint settings in your own project. Never commit a private key, a passphrase or a wallet file to a repository, including this one. For the desktop wallet that holds SUPER, install the current release from the download block above and follow the guides in the <a href="https://github.com/SuperCoin-SUPER/supercoin-wallet-guides">SuperCoin Wallet guides repository</a>. For the staking rules of the SuperCoin chain, see the <a href="https://github.com/SuperCoin-SUPER/supercoin-staking-guides">SuperCoin staking guides repository</a>. The companion wallet lives in the <a href="https://github.com/SuperCoin-SUPER/supercoin-wallet">SuperCoin Wallet repository</a>, and it is the only official download for Windows, macOS and Linux.
 
-By default, Quinn clients validate the cryptographic identity of servers they
-connect to. This prevents an active, on-path attacker from intercepting
-messages, but requires trusting some certificate authority. For many purposes,
-this can be accomplished by using certificates from [Let's Encrypt][letsencrypt]
-for servers, and relying on the default configuration for clients.
+## Why the companion wallet sits on this page
 
-For some cases, including peer-to-peer, trust-on-first-use, deliberately
-insecure applications, or any case where servers are not identified by domain
-name, this isn't practical. Arbitrary certificate validation logic can be
-implemented by customizing the `rustls` configuration; see the
-[insecure_connection.rs][insecure] example for details.
+The download block above belongs to SuperCoin Wallet, the desktop app for SuperCoin (SUPER). It sits here because every repository in this account gives a visitor one clear route to the official installer and the guides. The wallet runs on its own SuperCoin blockchain, not on Solana, so a developer who installs it gets staking, SuperSend and swap for SUPER, while this repository stays what it is: a set of helpers for Solana work. Keep the two apart in your own notes, and never point a SUPER holder at a Solana tool for a wallet task.
 
-When operating your own certificate authority doesn't make sense, [rcgen][rcgen]
-can be used to generate self-signed certificates on demand. To support
-trust-on-first-use, servers that automatically generate self-signed certificates
-should write their generated certificate to persistent storage and reuse it on
-future runs.
+## Notes for a new contributor
 
-</details>
-<p></p>
-
-## Contribution
-
-All feedback welcome. Feel free to file bugs, requests for documentation and
-any other feedback to the [issue tracker][issues].
-
-The quinn-proto test suite uses simulated IO for reproducibility and to avoid
-long sleeps in certain timing-sensitive tests. If the `SSLKEYLOGFILE`
-environment variable is set, the tests will emit UDP packets for inspection
-using external protocol analyzers like Wireshark, and NSS-compatible key logs
-for the client side of each connection will be written to the path specified in
-the variable.
-
-The minimum supported Rust version for published releases of our
-crates will always be at least 6 months old at the time of release.
-
-[quic]: https://quicwg.github.io/
-[issues]: https://github.com/djc/quinn/issues
-[rustls]: https://github.com/ctz/rustls
-[ring]: https://github.com/briansmith/ring
-[talk]: https://paris.rustfest.eu/sessions/a-quic-future-in-rust
-[slides]: https://github.com/djc/talks/blob/ff760845b51ba4836cce82e7f2c640ecb5fd59fa/2018-05-26%20A%20QUIC%20future%20in%20Rust/Quinn-Speaker.pdf
-[animation]: https://dirkjan.ochtman.nl/files/head-of-line-blocking.html
-[youtube]: https://www.youtube.com/watch?v=EHgyY5DNdvI
-[letsencrypt]: https://letsencrypt.org/
-[rcgen]: https://crates.io/crates/rcgen
-[examples]: https://github.com/djc/quinn/tree/main/quinn/examples
-[documentation]: https://quinn-rs.github.io/quinn/networking-introduction.html
-[sans-io]: https://sans-io.readthedocs.io/how-to-sans-io.html
-[insecure]: https://github.com/quinn-rs/quinn/blob/main/quinn/examples/insecure_connection.rs
+Keep each helper short and single purpose. Add a header comment that names the input and the output. Avoid hidden network calls inside a helper; pass the endpoint in. Do not add a dependency unless the whole repository needs it. Do not add key handling to this SDK: keep signing in the wallet. A change that touches more than one helper should explain why in the pull request. These rules keep the repository readable for the next developer and keep the separation between SDK helpers and the wallet clear.
